@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ذكرى سنوية - صدقة جارية</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri+Quran&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Amiri Quran", serif;
+        background: url("images/4534748963c1337942af725e4853637c.jpg") no-repeat
+          center center fixed;
+        background-size: cover;
+        color: #fff;
+        text-align: center;
+        position: relative;
+      }
+      body::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: -1;
+      }
+      .container {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 30px;
+        max-width: 850px;
+        margin: 40px auto;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        color: #fff;
+      }
+      h1,
+      h2 {
+        color: #58c686;
+        margin-bottom: 20px;
+      }
+      h1 {
+        font-size: 30px;
+        font-weight: bold;
+      }
+      h2 {
+        font-size: 24px;
+      }
+      p {
+        color: #ffffff;
+        font-size: 18px;
+      }
+      .slider {
+        position: relative;
+        max-width: 650px;
+        margin: auto;
+        min-height: 120px;
+      }
+      .slide {
+        display: none;
+      }
+      .active {
+        display: block;
+      }
+      .slide img {
+        width: 100%;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      }
+      .text-slide {
+        font-size: 22px;
+        color: #620e0e;
+        background: #f8fafc;
+        padding: 20px;
+        border-radius: 15px;
+        line-height: 1.8;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+      }
+      .controls {
+        margin-top: 15px;
+      }
+      .controls button {
+        background: #58c686;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        margin: 0 5px;
+        border-radius: 10px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .controls button:hover {
+        background: #0d3620;
+        transform: scale(1.05);
+      }
+      .btn {
+        cursor: pointer;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(20, 83, 45, 0.85);
+        color: #fff;
+        padding: 12px;
+        border-radius: 50%;
+        font-size: 22px;
+        user-select: none;
+        transition: all 0.3s;
+      }
+      .btn:hover {
+        background: rgba(13, 54, 32, 0.9);
+      }
+      .prev {
+        left: -50px;
+      }
+      .next {
+        right: -50px;
+      }
+
+      audio {
+        margin-top: 20px;
+        width: 100%;
+      }
+      .years {
+        font-size: 18px;
+        color: #ffffff;
+        margin-top: 10px;
+      }
+
+      footer {
+        margin: 25px auto 40px;
+        font-size: 15px;
+        color: #eee;
+        max-width: 850px;
+      }
+      .counter {
+        margin-top: 10px;
+        font-size: 16px;
+        color: #fffa;
+      }
+      .badge {
+        display: none;
+        vertical-align: middle;
+        height: 24px;
+      }
+      .sep {
+        opacity: 0.7;
+        margin: 0 0.35rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- العنوان -->
+    <div class="container">
+      <h1>ذكرى سنوية لروح فقيدتنا الغالية ابتسام محمد الأخضر</h1>
+      <p>اللهم اجعل هذا الموقع صدقة جارية لروحها الطاهرة</p>
+      <div class="years" id="yearsPassed"></div>
+    </div>
+
+    <!-- قسم الأدعية -->
+    <div class="container">
+      <h2>أدعية للفقيدة</h2>
+      <div class="slider" id="duaSlider">
+        <div class="slide active text-slide">
+          اللهم اغفر لها وارحمها، واجعل قبرها روضة من رياض الجنة
+        </div>
+        <div class="slide text-slide">
+          اللهم اجعل القرآن شفيعًا لها يوم القيامة
+        </div>
+        <div class="slide text-slide">اللهم اجعل عملها في ميزان حسناتها</div>
+        <div class="slide text-slide">
+          اللهم اجعل لقبرها نورًا ولروحها سكينة
+        </div>
+        <div class="slide text-slide">
+          اللهم اجمعنا بها في الفردوس الأعلى برحمتك
+        </div>
+        <div class="slide text-slide">
+          اللهم أنر قبرها بنورك واجعلها مطمئنة بجوارك
+        </div>
+        <div class="slide text-slide">
+          اللهم ارزقها لذة النظر إلى وجهك الكريم
+        </div>
+        <div class="slide text-slide">
+          اللهم اجعلها من أهل الجنة بلا حساب ولا عذاب
+        </div>
+        <div class="slide text-slide">
+          اللهم اجعل كل ألم عانته كفارة ورفعة لدرجاتها
+        </div>
+        <div class="slide text-slide">اللهم اجعلها آمنة مطمئنة عند السؤال</div>
+        <div class="slide text-slide">
+          اللهم ارحم غربتها ووحشتها واجعلها في سعة من رحمتك
+        </div>
+        <div class="slide text-slide">
+          اللهم اغسلها من خطاياها بالماء والثلج والبرد
+        </div>
+        <div class="slide text-slide">
+          اللهم جازها بالإحسان إحسانًا وبالسيئات عفوًا وغفرانًا
+        </div>
+        <div class="slide text-slide">
+          اللهم اجعلها من المبشرين بالجنة عند لقائك
+        </div>
+        <div class="slide text-slide">
+          اللهم ارحمها رحمة واسعة لا تدع ذنبًا إلا غفرته
+        </div>
+      </div>
+      <div class="controls">
+        <button onclick="changeSlide('duaSlider', -1)">▶</button>
+        <button onclick="changeSlide('duaSlider', 1)">◀</button>
+      </div>
+    </div>
+
+    <!-- قسم الآيات -->
+    <div class="container">
+      <h2>آيات قرآنية لروح فقيدتنا الغالية ابتسام محمدالأخضر</h2>
+      <div class="slider" id="ayahSlider">
+        <div class="slide active"><img src="images/1.jpg" alt="آية 1" /></div>
+        <div class="slide"><img src="images/2.jpg" alt="آية 2" /></div>
+        <div class="slide"><img src="images/3.jpg" alt="آية 3" /></div>
+        <span class="btn prev" onclick="changeSlide('ayahSlider', 1)"
+          >&#10094;</span
+        >
+        <span class="btn next" onclick="changeSlide('ayahSlider', -1)"
+          >&#10095;</span
+        >
+      </div>
+    </div>
+
+    <!-- مشغل قرآن -->
+    <div class="container">
+      <h2>تلاوة عطرة لروح فقيدتنا الغالية ابتسام محمد الأخضر</h2>
+      <audio controls>
+        <source
+          src="https://server10.mp3quran.net/minsh/001.mp3"
+          type="audio/mpeg"
+        />
+        متصفحك لا يدعم تشغيل الصوت.
+      </audio>
+    </div>
+
+    <!-- الفوتر + العدادات -->
+    <footer>
+      &copy; صدقة جارية لروح فقيدتنا الغالية
+      <div class="counter">
+        عدد زياراتك من هذا الجهاز: <span id="visitCount">0</span>
+        <span class="sep">•</span>
+        <span id="globalCountWrap"
+          >عدد الزوار الكلي: <span id="globalCount">—</span></span
+        >
+        <img id="globalBadge" class="badge" alt="عداد الزوار" />
+      </div>
+    </footer>
+
+    <script>
+      // السلايدر
+      function changeSlide(sliderId, step) {
+        const slider = document.getElementById(sliderId);
+        const slides = slider.querySelectorAll(".slide");
+        let index = Array.from(slides).findIndex((s) =>
+          s.classList.contains("active")
+        );
+        slides[index].classList.remove("active");
+        index = (index + step + slides.length) % slides.length;
+        slides[index].classList.add("active");
+      }
+      setInterval(() => changeSlide("duaSlider", 1), 7000);
+
+      // التاريخ
+      const deathDate = new Date("2024-08-25");
+      const today = new Date();
+      let years = today.getFullYear() - deathDate.getFullYear();
+      let months = today.getMonth() - deathDate.getMonth();
+      let days = today.getDate() - deathDate.getDate();
+      if (days < 0) months--;
+      if (months < 0) years--;
+      document.getElementById(
+        "yearsPassed"
+      ).textContent = `مرت ${years} سنة على وفاتها (25 أغسطس 2024)`;
+
+      // عداد محلي (لكل جهاز)
+      const localKey = "visitsCount";
+      const current = parseInt(localStorage.getItem(localKey) || "0", 10) + 1;
+      localStorage.setItem(localKey, current);
+      document.getElementById("visitCount").textContent = current;
+
+      // عداد عالمي: نحاول CountAPI ثم نعمل Fallback تلقائي لبادج موثوق
+      (async function updateGlobal() {
+        const wrap = document.getElementById("globalCountWrap");
+        const countEl = document.getElementById("globalCount");
+        const badge = document.getElementById("globalBadge");
+
+        // اختار Namespace ثابت لموقعك (عشان ميحصلش تضارب)
+        const NAMESPACE = "ibtisam-memorial-2024"; // تقدر تغيّره لاسم يناسبك
+        const KEY = "visits";
+
+        try {
+          // محاولة باستخدام CountAPI
+          const r = await fetch(
+            `https://api.countapi.xyz/hit/${encodeURIComponent(
+              NAMESPACE
+            )}/${encodeURIComponent(KEY)}`,
+            {
+              cache: "no-store",
+            }
+          );
+          if (!r.ok) throw new Error("CountAPI response not ok");
+          const data = await r.json();
+          if (typeof data.value === "number") {
+            countEl.textContent = data.value;
+            return; // نجاح
+          }
+          throw new Error("Invalid CountAPI JSON");
+        } catch (err) {
+          // Fallback إلى بادج جاهز (شغال حتى مع الحظر/CORS)
+          // هنعدّ على حسب رابط الصفحة (كل صفحة ليها عدادها)
+          const pageURL = encodeURIComponent(
+            location.origin
+              ? location.origin + location.pathname
+              : location.href
+          );
+          badge.src = `https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=${pageURL}&title=%D8%A7%D9%84%D8%B2%D9%88%D8%A7%D8%B1&title_bg=000000&count_bg=58c686`;
+          badge.style.display = "inline";
+          wrap.style.display = "none";
+        }
+      })();
+    </script>
+  </body>
+</html>
